@@ -1,38 +1,49 @@
+% Kullanicidan hesaplanacak x degerini aliyoruz
+x_degeri = input('x degerini giriniz: '); % x girisi
+% Taylor serisinde kullanilacak terim sayisini aliyoruz
+n_terim = input('Terim sayisini (n) giriniz: '); % n girisi
 
-x_degeri = input('x değerini giriniz: '); % Hesaplanacak x noktası
-n_terim = input('Terim sayısını (n) giriniz: '); % Yakınsama hassasiyeti
+% Taylor toplami icin baslangic degerini sifir yapiyoruz
+taylor_toplam = 0; % toplam degiskeni
 
+% For dongusu ile Taylor serisi terimlerini hesapliyoruz
+for i = 0 : n_terim-1 % 0'dan n-1'e kadar doner
+    % x^i / i! formulunu uyguluyoruz
+    terim = (x_degeri^i) / factorial(i); % terim hesabi
+    % Hesaplanan terimi genel toplama ekliyoruz
+    taylor_toplam = taylor_toplam + terim; % kumulatif toplam
+end % dongu sonu
 
-taylor_sonuc = 0; 
+% MATLAB'in yerlesik exp fonksiyonu ile gercek degeri buluyoruz
+gercek_deger = exp(x_degeri); % karsilastirma degeri
 
+% Hesaplanan Taylor sonucunu ekrana yazdiriyoruz
+fprintf('Taylor Yaklasimi: %.6f\n', taylor_toplam); % cikis 1
+% MATLAB'in verdigi gercek sonucu ekrana yazdiriyoruz
+fprintf('MATLAB exp() Degeri: %.6f\n', gercek_deger); % cikis 2
 
-for i = 0 : n_terim-1
-    
-    terim = (x_degeri^i) / factorial(i); 
-    taylor_sonuc = taylor_sonuc + terim; % Toplamı güncelliyoruz
-end
+% --- Grafik Cizimi Bolumu ---
+% Grafigin cizilecegi x araligini belirliyoruz
+x_ekseni = linspace(x_degeri-2, x_degeri+2, 100); % aralik tanimi
+% Bu araliktaki gercek e^x degerlerini hesapliyoruz
+y_gercek = exp(x_ekseni); % grafik verisi
 
+% Yeni bir grafik penceresi aciyoruz
+figure; % pencere olustur
+% Gercek e^x egrisini kirmizi renkli cizdiriyoruz
+plot(x_ekseni, y_gercek, 'r', 'LineWidth', 2); % kirmizi egri
+% Mevcut grafigin üzerine ekleme yapmak icin tutuyoruz
+hold on; % grafigi tut
+% Taylor ile buldugumuz noktayi mavi daire ile isaretliyoruz
+plot(x_degeri, taylor_toplam, 'bo', 'MarkerSize', 10); % mavi nokta
 
-gercek_deger = exp(x_degeri); 
-
-
-fprintf('Taylor Yaklaşımı: %.6f\n', taylor_sonuc);
-fprintf('MATLAB exp() Değeri: %.6f\n', gercek_deger);
-fprintf('Hata Payı: %.6f\n', abs(gercek_deger - taylor_sonuc));
-
-
-x_ekseni = linspace(x_degeri-2, x_degeri+2, 100); % Grafik aralığı
-y_gercek = exp(x_ekseni); % Gerçek eğri
-
-
-figure;
-plot(x_ekseni, y_gercek, 'r-', 'LineWidth', 2); % Gerçek e^x (Kırmızı çizgi)
-hold on;
-plot(x_degeri, taylor_sonuc, 'bo', 'MarkerSize', 10, 'MarkerFaceColor', 'b'); % Bizim sonucumuz (Mavi nokta)
-
-grid on; % Izgara ekle
-xlabel('x Değerleri'); % X ekseni etiketi
-ylabel('f(x)'); % Y ekseni etiketi
-title(['Taylor Serisi Yaklaşımı (n = ', num2...
-    num2str(n_terim), ')']); % Başlık
-legend('Gerçek e^x Eğrisi', 'Taylor Yaklaşımı Noktası');
+% Grafige yardimci izgara cizgilerini ekliyoruz
+grid on; % izgara ac
+% X eksenine isim veriyoruz
+xlabel('x Degerleri'); % x etiketi
+% Y eksenine isim veriyoruz
+ylabel('f(x) Degeri'); % y etiketi
+% Grafige aciklayici baslik ekliyoruz
+title('Taylor Serisi Yaklasimi'); % baslik
+% Grafik elemanlarini tanitan aciklamayi ekliyoruz
+legend('Gercek e^x', 'Taylor Yaklasimi'); % gosterge
