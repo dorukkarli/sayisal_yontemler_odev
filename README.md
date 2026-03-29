@@ -1,0 +1,1 @@
+# sayisal_yontemler_odev
