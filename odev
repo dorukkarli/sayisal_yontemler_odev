@@ -1,0 +1,38 @@
+
+x_degeri = input('x değerini giriniz: '); % Hesaplanacak x noktası
+n_terim = input('Terim sayısını (n) giriniz: '); % Yakınsama hassasiyeti
+
+
+taylor_sonuc = 0; 
+
+
+for i = 0 : n_terim-1
+    
+    terim = (x_degeri^i) / factorial(i); 
+    taylor_sonuc = taylor_sonuc + terim; % Toplamı güncelliyoruz
+end
+
+
+gercek_deger = exp(x_degeri); 
+
+
+fprintf('Taylor Yaklaşımı: %.6f\n', taylor_sonuc);
+fprintf('MATLAB exp() Değeri: %.6f\n', gercek_deger);
+fprintf('Hata Payı: %.6f\n', abs(gercek_deger - taylor_sonuc));
+
+
+x_ekseni = linspace(x_degeri-2, x_degeri+2, 100); % Grafik aralığı
+y_gercek = exp(x_ekseni); % Gerçek eğri
+
+
+figure;
+plot(x_ekseni, y_gercek, 'r-', 'LineWidth', 2); % Gerçek e^x (Kırmızı çizgi)
+hold on;
+plot(x_degeri, taylor_sonuc, 'bo', 'MarkerSize', 10, 'MarkerFaceColor', 'b'); % Bizim sonucumuz (Mavi nokta)
+
+grid on; % Izgara ekle
+xlabel('x Değerleri'); % X ekseni etiketi
+ylabel('f(x)'); % Y ekseni etiketi
+title(['Taylor Serisi Yaklaşımı (n = ', num2...
+    num2str(n_terim), ')']); % Başlık
+legend('Gerçek e^x Eğrisi', 'Taylor Yaklaşımı Noktası');
